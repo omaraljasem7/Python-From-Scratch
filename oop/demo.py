@@ -189,20 +189,26 @@ class Temperature:
     CELISUS = 'C'
     KELVIN ='K'
     FEHERNHEIT ='F'
-
+    
+    @staticmethod
     def cel_to_kel (c):
         return c+273.15
+    @staticmethod
     def kel_to_cel(k):
         return k -274.15
+    @staticmethod
     def cel_to_Feh (c):
         return  c*(9./5) +32 
+    @staticmethod
     def feh_to_cel(f):
         return (f-32) * (5.0/9)
+    @staticmethod
     def feh_to_kelvin (f):
         return f-32 *(5.0/9)+273.15
+    @staticmethod
     def kel_to_feh(k):
         return (k-273.15) *(9./5) +32
-
+    @staticmethod
     def format(value,unit):
         symbol =''
         if unit==Temperature.FEHERNHEIT:
