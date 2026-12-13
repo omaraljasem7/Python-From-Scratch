@@ -1,0 +1,232 @@
+from square import Square
+import unittest
+
+class TestSquare(unittest.TestCase):
+    def test_area(self):
+        s=Square(10)
+        self.assertEqual(100,s.area())
+
+
+# Run the file using 
+# python3 -m unittest
+--------------------------------------
+
+
+from square import Square
+import unittest
+
+
+
+class TestSquare(unittest.TestCase):
+    def test_area(self):
+        s=Square(10)
+        self.assertEqual(100,s.area())
+
+if __name__ == '__main__':
+    unittest.main()
+
+# run by pressing the RUN Button
+
+
+
+-----------------------------------
+
+#assertRaise 
+class Square ():
+    def __init__(self,length):
+        self.length = length
+    def area(self):
+        return self.length * self.length
+
+
+
+
+----------------------------------
+
+
+from square import SquareValid
+import unittest
+
+
+
+class TestSquare(unittest.TestCase):
+    # test the area 
+    def test_area(self):
+        s=SquareValid(10)
+        self.assertEqual(100,s.area())
+    # test the type 
+    def test_type(self):
+        with self.assertRaises(TypeError):
+            s=SquareValid('10')
+
+    # test the value of length 
+
+    def test_value(self):
+        with self.assertRaises(ValueError):
+            s=SquareValid(0)
+
+    
+
+
+# if __name__ == '__main__':
+#     unittest.main()
+
+# RUN using python3 -m unittest
+
+#(.venv) ➜  textFixtures git:(unittest) ✗ python3 -m unittest 
+#...
+#----------------------------------------------------------------------
+#Ran 3 tests in 0.000s
+
+
+
+class SquareValid ():
+    def __init__(self,length):
+        if type(length) not in [int ,float]:
+            raise TypeError('Type of length  is not is or float !! ')
+        if length <=0 :
+            raise ValueError('length can not 0 or < 0 !!!')
+        self.length = length
+    def area(self):
+        return self.length * self.length
+
+
+
+
+from square import SquareValid
+import unittest
+
+
+
+class TestSquare(unittest.TestCase):
+    # test the area 
+    def test_area(self):
+        s=SquareValid(10)
+        self.assertEqual(100,s.area())
+    # test the type 
+    def test_type(self):
+        with self.assertRaises(TypeError):
+            s=SquareValid('10')
+
+    # test the value of length 
+
+    def test_value(self):
+        with self.assertRaises(ValueError):
+            s=SquareValid(0)
+
+    
+
+
+# if __name__ == '__main__':
+#     unittest.main()
+
+
+
+
+
+#### SetUp Module and Tear Down Module
+from square import SquareValid
+import unittest
+
+# setup module 
+def setUpModule():
+    print('Set up')
+# tear down module 
+
+def tearDownModule():
+    print('Tear Down')
+
+class TestSquare(unittest.TestCase):
+    # test the area 
+    def test_area(self):
+        s=SquareValid(10)
+        self.assertEqual(100,s.area())
+    
+
+
+if __name__ == '__main__':
+    unittest.main()
+
+
+
+
+## Example for setUpModule and tearDownModule , setUpClass and tearDownClass
+from square import SquareValid
+import unittest
+
+# setup module 
+def setUpModule():
+    print('Set up')
+# tear down module 
+
+def tearDownModule():
+    print('Tear Down')
+
+class TestSquare(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        print('SetUp class')
+    @classmethod
+    def tearDownClass(cls):
+        print('TearDown class')
+    # test the area 
+    def test_area(self):
+        print('in test_area')
+        s=SquareValid(10)
+        self.assertEqual(100,s.area())
+
+
+if __name__ == '__main__':
+    unittest.main()
+
+# Module -> class -> method level fixture
+
+from square import SquareValid
+import unittest
+
+# setup module 
+def setUpModule():
+    print('Set up Module')
+# tear down module 
+
+def tearDownModule():
+    print('Tear Down Module')
+
+class TestSquare(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        print('SetUp class')
+    @classmethod
+    def tearDownClass(cls):
+        print('TearDown class')
+
+    # set up method 
+    def setUp(self):
+        print('Set UP')
+    # tear down method
+    def tearDown(self):
+        print('Tear Down ')
+    # test the area 
+    def test_area(self):
+        print('in test_area')
+        s=SquareValid(10)
+        self.assertEqual(100,s.area())
+
+
+if __name__ == '__main__':
+    unittest.main()
+
+
+#(.venv) ➜  textFixtures git:(unittest) ✗ /Users/omar/Desktop/programming/python/.venv/bin/python /Users/omar/Desktop/programming/python/unittest/textFixtures/test.py
+#Set up Module
+#SetUp class
+#Set UP
+#in test_area
+#Tear Down 
+#.TearDown class
+#Tear Down Module
+
+#----------------------------------------------------------------------
+#Ran 1 test in 0.000s
+
+#OK
