@@ -1,0 +1,71 @@
+# Single Responsibilty principle
+
+class Person :
+    def __init__(self,name):
+        self.name=name
+
+    def __repr__(self):
+        return f'Person (name = {self.name})'
+
+    @classmethod
+    def save(cls,person):
+        print(f'Save the {person} to the db')
+
+
+
+p = Person('John Doe')
+
+print(p)
+
+Person.save(p)
+
+# This is wrong , Person should only be responsiable for creating a person 
+
+class Person :
+    def __init__(self,name):
+        self.name=name
+
+    def __repr__(self):
+        return f'Person (name = {self.name})'
+
+class PersonDB :
+   def save(self,person):
+       print(f'saving {person} to the DB')
+
+
+p= Person('Omar')
+print(p)
+db=PersonDB()
+db.save(p)
+
+
+# Facade Pattern
+
+
+class PersonDB :
+   def save(self,person):
+       print(f'saving {person} to the DB')
+
+
+class Person :
+    def __init__(self,name):
+        self.name=name
+        self.db=PersonDB()
+
+    def __repr__(self):
+        return f'Person (name = {self.name})'
+
+    def save(self):
+        self.db.save(person=self)
+
+
+p = Person('John Doe')
+
+print(p)
+
+p.save()
+
+
+# OCP  OPEN CLOSED principle
+
+
