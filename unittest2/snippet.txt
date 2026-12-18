@@ -1,0 +1,37 @@
+# in this directory we want to see how skip tests in python
+import unittest
+
+class TestDemo(unittest.TestCase):
+
+    def test_case_1(self):
+        self.assertEqual(1+1,2)
+
+    def test_case_2(self):
+        pass 
+
+
+If I want to skip the method test_case_2
+use the decorator @unittest.skip() , it needs an argument as a reason
+
+# pyhton3 -m unittest
+
+(.venv) ➜  unittest2 git:(unittest) ✗ python3 -m unittest 
+.s
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK (skipped=1)
+
+
+
+# python3 -m unittest -v
+
+
+(.venv) ➜  unittest2 git:(unittest) ✗ python3 -m unittest -v
+test_case_1 (test_demo1.TestDemo.test_case_1) ... ok
+test_case_2 (test_demo1.TestDemo.test_case_2) ... skipped 'Work in progress'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK (skipped=1)
